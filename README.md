@@ -59,8 +59,8 @@ Captura de tela em dispositivo móvel | *Screenshot in mobile*
 
 ### Links
 
-- URL da solução | Solution URL: [https://github.com/giullianoth/GitHubProfile-DevChallenges](https://github.com/giullianoth/GitHubProfile-DevChallenges)
-- URL do site ativo | Live Site URL: [https://github-profile-lac-zeta.vercel.app/](https://github-profile-lac-zeta.vercel.app/)
+- URL da solução | Solution URL: [https://github.com/giullianoth/GitHubProfile-NextJS-DevChallenges](https://github.com/giullianoth/GitHubProfile-NextJS-DevChallenges)
+- URL do site ativo | Live Site URL: [https://github-profile-next-kappa.vercel.app/](https://github-profile-next-kappa.vercel.app/)
 
 ## Instalação | *Installation*
 
