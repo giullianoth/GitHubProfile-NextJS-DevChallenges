@@ -1,0 +1,89 @@
+.header {
+    height: 240px;
+    background-image: url("/images/hero-image-github-profile-sm.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding-top: 30px;
+}
+
+.header__search {
+    max-width: 480px;
+    margin-inline: auto;
+    background-color: var(--color-primary);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    position: relative;
+}
+
+.header__search input {
+    background-color: inherit;
+    width: 100%;
+}
+
+.header__searchClose {
+    cursor: pointer;
+}
+
+.header__results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius);
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.header__results::-webkit-scrollbar {
+    display: none;
+}
+
+.header__result {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.header__result.info {
+    padding: 20px;
+    cursor: default;
+}
+
+.header__result:not(.info):hover {
+    background-color: var(--color-primary);
+}
+
+.header__result img {
+    flex-basis: 80px;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.header__resultInfo {
+    flex-basis: calc(100% - 80px);
+}
+
+.header__resultName {
+    margin-bottom: 10px;
+}
+
+.header__resultBio {
+    font-size: var(--font-size-small);
+    color: var(--color-text-alt);
+}
+
+@media screen and (min-width: 992px) {
+    .gh-header {
+        background-image: url("/images/hero-image-github-profile.jpg");
+    }
+}
