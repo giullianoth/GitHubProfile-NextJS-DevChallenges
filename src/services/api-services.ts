@@ -21,7 +21,7 @@ const useAPIServices = () => {
 
         try {
             // O Axios já faz o JSON.parse() automaticamente
-            const { data } = await api.get<GitHubUser>(`/users/${userName}`);
+            const { data } = await api.get<GitHubUser>(`/users/${encodeURIComponent(userName)}`);
             return data;
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -31,14 +31,14 @@ const useAPIServices = () => {
             if (err.response?.status === 404) {
                 setError("User not found");
             } else if (err.response?.status === 403) {
-                setError("Search limit reached. Please try again in a few minutes.")
+                setError("Search limit reached. Please try again in a few minutes.");
             } else {
-                setError("Error on fetching user")
+                setError("Error on fetching user");
             }
 
-            return null
+            return null;
         } finally {
-            setLoading(false)
+            setLoading(false);
         }
     }, []);
 
@@ -52,7 +52,7 @@ const useAPIServices = () => {
         setLoading(true);
 
         try {
-            const { data } = await api.get<GitHubRepository[]>(`/users/${userName}/repos`);
+            const { data } = await api.get<GitHubRepository[]>(`/users/${encodeURIComponent(userName)}/repos`);
             return data;
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -62,12 +62,12 @@ const useAPIServices = () => {
             setError(
                 err.response?.status === 403
                     ? "Search limit reached. Please try again in a few minutes."
-                    : "Error on search"
+                    : "Error on search repositories"
             );
-            
+
             return [];
         } finally {
-            setLoading(false)
+            setLoading(false);
         }
     }, []);
 
@@ -82,8 +82,8 @@ const useAPIServices = () => {
 
         try {
             // Busca inicial
-            // const { data: searchData } = await api.get(`/search/users?q=${search}&per_page=5`);
-            const { data: searchData } = await api.get(`/search/users?q=${search}`);
+            // const { data: searchData } = await api.get(`/search/users?q=${encodeURIComponent(search)}&per_page=5`);
+            const { data: searchData } = await api.get(`/search/users?q=${encodeURIComponent(search)}`);
 
             // Busca detalhada (mantendo sua lógica de Bio + Nome)
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -100,7 +100,7 @@ const useAPIServices = () => {
             setError(
                 err.response?.status === 403
                     ? "Search limit reached. Please try again in a few minutes."
-                    : "Error on search"
+                    : "Error on search users"
             );
 
             return [];
